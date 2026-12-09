@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "updated": "2026-12-08",
+  "hosts": [
+    {
+      "pattern": "http-intake.logs.us5.datadoghq.com",
+      "name": "Datadog log intake",
+      "category": "telemetry",
+      "description": "Claude Code: optional operational telemetry events, sent only when the CLI uses the Anthropic API directly. Turned off by DISABLE_TELEMETRY, DO_NOT_TRACK or CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC.",
+      "source": { "kind": "official-docs", "url": "https://code.claude.com/docs/en/network-config#network-access-requirements", "date": "2026-12-08" }
+    },
+    {
+      "pattern": "browser-intake-us5-datadoghq.com",
+      "name": "Datadog browser intake",
+      "category": "error-reporting",
+      "description": "Claude Code: optional operational error reports, sent when the CLI uses the Anthropic API directly and a server-side rollout gate enables them. Turned off by DISABLE_ERROR_REPORTING or DISABLE_TELEMETRY.",
+      "source": { "kind": "official-docs", "url": "https://code.claude.com/docs/en/network-config#network-access-requirements", "date": "2026-12-08" }
+    },
+    {
+      "pattern": "api.anthropic.com",
+      "name": "Anthropic API",
+      "category": "model-api",
+      "description": "Claude Code: Claude API requests. The same host also carries feature flag fetches and telemetry event logging, so a host-level view cannot tell those apart from model traffic.",
+      "source": { "kind": "official-docs", "url": "https://code.claude.com/docs/en/network-config#network-access-requirements", "date": "2026-12-08" }
+    },
+    {
+      "pattern": "claude.ai",
+      "name": "claude.ai",
+      "category": "auth",
+      "description": "Claude Code: claude.ai account authentication.",
+      "source": { "kind": "official-docs", "url": "https://code.claude.com/docs/en/network-config#network-access-requirements", "date": "2026-12-08" }
+    },
+    {
+      "pattern": "claude.com",
+      "name": "claude.com",
+      "category": "auth",
+      "description": "Claude Code: part of claude.ai account sign-in; pre-approved WebFetch documentation lookups also reach this host from the CLI.",
+      "source": { "kind": "official-docs", "url": "https://code.claude.com/docs/en/network-config#network-access-requirements", "date": "2026-12-08" }
+    },
+    {
+      "pattern": "platform.claude.com",
+      "name": "Anthropic Console",
+      "category": "auth",
+      "description": "Claude Code: Console account authentication, and OAuth token exchange, refresh and revocation for claude.ai accounts.",
+      "source": { "kind": "official-docs", "url": "https://code.claude.com/docs/en/network-config#network-access-requirements", "date": "2026-12-08" }
+    },
+    {
+      "pattern": "sso.claude.com",
+      "name": "Claude single sign-on",
+      "category": "auth",
+      "description": "Claude Code: part of the browser sign-in flow for organizations that use single sign-on.",
+      "source": { "kind": "official-docs", "url": "https://code.claude.com/docs/en/network-config#network-access-requirements", "date": "2026-12-08" }
+    },
+    {
+      "pattern": "mcp-proxy.anthropic.com",
+      "name": "Anthropic MCP proxy",
+      "category": "other",
+      "description": "Claude Code: traffic for MCP connectors that come from claude.ai routes through this proxy.",
+      "source": { "kind": "official-docs", "url": "https://code.claude.com/docs/en/network-config#network-access-requirements", "date": "2026-12-08" }
+    },
+    {
+      "pattern": "downloads.claude.ai",
+      "name": "Claude downloads",
+      "category": "updates",
+      "description": "Claude Code: plugin executable downloads, the native installer and auto-updater, and update version checks.",
+      "source": { "kind": "official-docs", "url": "https://code.claude.com/docs/en/network-config#network-access-requirements", "date": "2026-12-08" }
+    },
+    {
+      "pattern": "formulae.brew.sh",
+      "name": "Homebrew formulae",
+      "category": "updates",
+      "description": "Claude Code: update version checks on Homebrew installs.",
+      "source": { "kind": "official-docs", "url": "https://code.claude.com/docs/en/network-config#network-access-requirements", "date": "2026-12-08" }
+    },
+    {
+      "pattern": "raw.githubusercontent.com",
+      "name": "GitHub raw content",
+      "category": "updates",
+      "description": "Claude Code: changelog feed for /release-notes. A shared host: other tools use it for other files.",
+      "source": { "kind": "official-docs", "url": "https://code.claude.com/docs/en/network-config#network-access-requirements", "date": "2026-12-08" }
+    },
+    {
+      "pattern": "storage.googleapis.com",
+      "name": "Google Cloud Storage",
+      "category": "other",
+      "description": "Claude Code: plugin install counts and metadata shown in /plugin, and the native installer on older versions. A shared host: many other tools use it.",
+      "source": { "kind": "official-docs", "url": "https://code.claude.com/docs/en/network-config#network-access-requirements", "date": "2026-12-08" }
+    },
+    {
+      "pattern": "registry.npmjs.org",
+      "name": "npm registry",
+      "category": "other",
+      "description": "Claude Code: plugin installs, npx-launched MCP servers, and npm or bun installs of Claude Code itself. A shared host: every npm install uses it.",
+      "source": { "kind": "official-docs", "url": "https://code.claude.com/docs/en/network-config#network-access-requirements", "date": "2026-12-08" }
+    },
+    {
+      "pattern": "bridge.claudeusercontent.com",
+      "name": "Claude in Chrome bridge",
+      "category": "other",
+      "description": "Claude Code: WebSocket bridge for the Claude in Chrome extension.",
+      "source": { "kind": "official-docs", "url": "https://code.claude.com/docs/en/network-config#network-access-requirements", "date": "2026-12-08" }
+    },
+    {
+      "pattern": "*.frame.claudeusercontent.com",
+      "name": "Claude artifact content",
+      "category": "other",
+      "description": "Claude Code: reads an artifact's files when Claude opens one.",
+      "source": { "kind": "official-docs", "url": "https://code.claude.com/docs/en/network-config#network-access-requirements", "date": "2026-12-08" }
+    },
+    {
+      "pattern": "github.com",
+      "name": "GitHub",
+      "category": "other",
+      "description": "Claude Code: cloning GitHub-hosted plugin marketplaces and plugins. A shared host: git itself uses it for your own repositories.",
+      "source": { "kind": "official-docs", "url": "https://code.claude.com/docs/en/network-config#network-access-requirements", "date": "2026-12-08" }
+    },
+    {
+      "pattern": "api.github.com",
+      "name": "GitHub API",
+      "category": "other",
+      "description": "Claude Code: PR review status and the repository visibility check used by auto mode. Also observed from Codex CLI (`codex doctor --summary`) on 2026-12-08, purpose not documented.",
+      "source": { "kind": "official-docs", "url": "https://code.claude.com/docs/en/network-config#network-access-requirements", "date": "2026-12-08" }
+    },
+    {
+      "pattern": "code.claude.com",
+      "name": "Claude Code documentation",
+      "category": "other",
+      "description": "Claude Code: documentation lookups by the built-in guide agent and pre-approved WebFetch requests.",
+      "source": { "kind": "official-docs", "url": "https://code.claude.com/docs/en/network-config#network-access-requirements", "date": "2026-12-08" }
+    },
+    {
+      "pattern": "chatgpt.com",
+      "name": "chatgpt.com",
+      "category": "observed",
+      "description": "Contacted by Codex CLI (`codex doctor --summary`, signed in with a ChatGPT account). Purpose not confirmed from official documentation.",
+      "source": { "kind": "observed", "date": "2026-12-08", "note": "Recorded by this tool's own proxy. The Codex docs pages checked that day name no default endpoint hosts." }
+    },
+    {
+      "pattern": "persistent.oaistatic.com",
+      "name": "persistent.oaistatic.com",
+      "category": "observed",
+      "description": "Contacted by Codex CLI (`codex doctor --summary`). Purpose not confirmed from official documentation.",
+      "source": { "kind": "observed", "date": "2026-12-08", "note": "Recorded by this tool's own proxy." }
+    }
+  ]
+}
